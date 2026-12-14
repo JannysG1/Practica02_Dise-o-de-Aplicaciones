@@ -1,0 +1,73 @@
+﻿@page "/tareas"
+@using Cafeteria.Models
+@using Cafeteria.Services
+@inject TareaService TareaService
+
+<PageTitle>Lista Rápida de Tareas</PageTitle>
+<h3>Lista Rápida de Tareas</h3>
+
+<div class="input-group mb-3">
+    <input class="form-control"
+           placeholder="Escribe una tarea..."
+           @bind="nuevaTareaTitulo"
+           @bind:event="oninput" />
+    <button class="btn btn-primary"
+            @onclick="AgregarTarea"
+            disabled="@string.IsNullOrWhiteSpace(nuevaTareaTitulo)">
+        Agregar
+    </button>
+</div>
+
+<div class="mb-3">
+    <TaskSummary TotalTasks="TareaService.TotalTareas"
+                 CompletedTasks="TareaService.TareasCompletadas"
+                 PendingTasks="TareaService.TareasPendientes" />
+</div>
+
+@if (TareaService.Tareas.Count == 0)
+{
+    <div class="alert alert-info">
+        Todavía no tienes tareas. Agrega la primera arriba.
+    </div>
+}
+else
+{
+    <p class="text-muted">
+        Pendientes: <strong>@TareaService.TareasPendientes</strong> de @TareaService.TotalTareas
+    </p>
+    <ul class="list-group">
+        @foreach (var tarea in TareaService.Tareas)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <label class="mb-0"
+                       style="@(tarea.Completada ? "text-decoration: line-through; opacity: 0.6;" : "")">
+                    <input type="checkbox" class="form-check-input me-2" @bind="tarea.Completada" />
+                    @tarea.Titulo
+                </label>
+                <button class="btn btn-sm btn-outline-danger"
+                        @onclick="() => EliminarTarea(tarea.Id)">
+                    Eliminar
+                </button>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private string nuevaTareaTitulo = string.Empty;
+
+    private void AgregarTarea()
+    {
+        if (string.IsNullOrWhiteSpace(nuevaTareaTitulo))
+            return;
+
+        TareaService.AgregarTarea(nuevaTareaTitulo);
+        nuevaTareaTitulo = string.Empty;
+    }
+
+    private void EliminarTarea(int id)
+    {
+        TareaService.EliminarTarea(id);
+    }
+}
+
