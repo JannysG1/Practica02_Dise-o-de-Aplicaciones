@@ -1,0 +1,29 @@
+@using Cafeteria.Models
+
+@if (Tareas.Count == 0)
+{
+    <p>No hay tareas todavía. ¡Agrega la primera!</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var tarea in Tareas)
+        {
+            <TaskItem @key="tarea.Id"
+                      Tarea="@tarea"
+                      AlEliminar="AlEliminar"
+                      AlCambiarEstado="AlCambiarEstado" />
+        }
+    </ul>
+}
+
+@code {
+    [Parameter]
+    public List<TareaItem> Tareas { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<int> AlEliminar { get; set; }
+
+    [Parameter]
+    public EventCallback AlCambiarEstado { get; set; }
+}

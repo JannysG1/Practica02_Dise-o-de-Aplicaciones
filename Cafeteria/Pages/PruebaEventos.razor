@@ -1,0 +1,39 @@
+@page "/prueba-eventos"
+
+<PageTitle>Prueba de Eventos</PageTitle>
+
+<h3>Prueba de comunicación entre componentes (Cap. 2)</h3>
+
+<div class="card p-3 mb-3">
+    <h5>Práctica 1 / Ejercicio 1: Notificar sin enviar datos (<code>EventCallback</code>)</h5>
+
+    <TareaItemSimpleComponente AlEliminar="MostrarMensaje" />
+
+    <p class="mb-0 mt-2">@mensaje</p>
+</div>
+
+<div class="card p-3">
+    <h5>Práctica 2 / Ejercicio 2: Enviar un identificador (<code>EventCallback&lt;int&gt;</code>)</h5>
+
+    <TareaItemComponente
+        IdTarea="2"
+        Titulo="Comprender parámetros"
+        AlEliminar="MostrarIdentificador" />
+
+    <p class="mb-0 mt-2">@mensajeIdentificador</p>
+</div>
+
+@code {
+    private string mensaje = "Todavía no se ha solicitado eliminar la tarea.";
+    private string mensajeIdentificador = "Selecciona Eliminar.";
+
+    private void MostrarMensaje()
+    {
+        mensaje = "El componente hijo solicitó eliminar la tarea.";
+    }
+
+    private void MostrarIdentificador(int id)
+    {
+        mensajeIdentificador = $"Se solicitó eliminar la tarea con identificador {id}.";
+    }
+}

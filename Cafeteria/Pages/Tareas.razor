@@ -6,17 +6,7 @@
 <PageTitle>Lista Rápida de Tareas</PageTitle>
 <h3>Lista Rápida de Tareas</h3>
 
-<div class="input-group mb-3">
-    <input class="form-control"
-           placeholder="Escribe una tarea..."
-           @bind="nuevaTareaTitulo"
-           @bind:event="oninput" />
-    <button class="btn btn-primary"
-            @onclick="AgregarTarea"
-            disabled="@string.IsNullOrWhiteSpace(nuevaTareaTitulo)">
-        Agregar
-    </button>
-</div>
+<TaskForm AlAgregar="AgregarTarea" />
 
 <div class="mb-3">
     <TaskSummary TotalTasks="TareaService.TotalTareas"
@@ -38,36 +28,27 @@ else
     <ul class="list-group">
         @foreach (var tarea in TareaService.Tareas)
         {
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <label class="mb-0"
-                       style="@(tarea.Completada ? "text-decoration: line-through; opacity: 0.6;" : "")">
-                    <input type="checkbox" class="form-check-input me-2" @bind="tarea.Completada" />
-                    @tarea.Titulo
-                </label>
-                <button class="btn btn-sm btn-outline-danger"
-                        @onclick="() => EliminarTarea(tarea.Id)">
-                    Eliminar
-                </button>
-            </li>
+            <TaskItem @key="tarea.Id"
+                      Tarea="@tarea"
+                      AlEliminar="EliminarTarea"
+                      AlCambiarEstado="ActualizarEstado" />
         }
     </ul>
 }
 
 @code {
-    private string nuevaTareaTitulo = string.Empty;
-
-    private void AgregarTarea()
+    private void AgregarTarea(string titulo)
     {
-        if (string.IsNullOrWhiteSpace(nuevaTareaTitulo))
-            return;
-
-        TareaService.AgregarTarea(nuevaTareaTitulo);
-        nuevaTareaTitulo = string.Empty;
+        TareaService.AgregarTarea(titulo);
     }
 
     private void EliminarTarea(int id)
     {
         TareaService.EliminarTarea(id);
+    }
+
+    private void ActualizarEstado()
+    {
     }
 }
 

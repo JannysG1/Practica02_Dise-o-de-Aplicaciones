@@ -1,0 +1,40 @@
+@using Cafeteria.Models
+
+<li class="list-group-item d-flex justify-content-between align-items-center">
+    <label class="mb-0 d-flex align-items-center">
+        <input type="checkbox"
+               class="form-check-input me-2"
+               @bind="Tarea.Completada"
+               @bind:after="NotificarCambioEstado" />
+        <span style="@(Tarea.Completada ? "text-decoration: line-through; opacity: 0.6;" : "")">
+            @Tarea.Titulo
+        </span>
+    </label>
+
+    <button type="button"
+            class="btn btn-sm btn-outline-danger"
+            @onclick="NotificarEliminacion">
+        Eliminar
+    </button>
+</li>
+
+@code {
+    [Parameter]
+    public TareaItem Tarea { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<int> AlEliminar { get; set; }
+
+    [Parameter]
+    public EventCallback AlCambiarEstado { get; set; }
+
+    private async Task NotificarEliminacion()
+    {
+        await AlEliminar.InvokeAsync(Tarea.Id);
+    }
+
+    private async Task NotificarCambioEstado()
+    {
+        await AlCambiarEstado.InvokeAsync();
+    }
+}

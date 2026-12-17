@@ -1,0 +1,19 @@
+<div class="d-flex align-items-center gap-2 my-2">
+    <span>Aprender componentes de Blazor</span>
+
+    <button type="button"
+            class="btn btn-sm btn-outline-danger"
+            @onclick="NotificarEliminacion">
+        Eliminar
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public EventCallback AlEliminar { get; set; }
+
+    private async Task NotificarEliminacion()
+    {
+        await AlEliminar.InvokeAsync();
+    }
+}

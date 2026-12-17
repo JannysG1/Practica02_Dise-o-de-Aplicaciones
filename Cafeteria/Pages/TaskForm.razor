@@ -1,0 +1,28 @@
+<form class="input-group mb-3" @onsubmit="EnviarTarea" @onsubmit:preventDefault="true">
+    <input type="text"
+           class="form-control"
+           placeholder="Escribe una nueva tarea..."
+           @bind="titulo"
+           @bind:event="oninput" />
+    <button type="submit"
+            class="btn btn-primary"
+            disabled="@string.IsNullOrWhiteSpace(titulo)">
+        Agregar
+    </button>
+</form>
+
+@code {
+    private string titulo = string.Empty;
+
+    [Parameter]
+    public EventCallback<string> AlAgregar { get; set; }
+
+    private async Task EnviarTarea()
+    {
+        if (string.IsNullOrWhiteSpace(titulo))
+            return;
+
+        await AlAgregar.InvokeAsync(titulo.Trim());
+        titulo = string.Empty;
+    }
+}
